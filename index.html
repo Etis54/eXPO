@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Temas Selectos de Programación para Móviles — Interactivo</title>
+  <style>
+    /* Dark, responsive and polished visual style */
+    :root{
+      --bg:#071021; --card:#0b1724; --muted:#94a3b8; --accent:#06b6d4; --accent-2:#7c3aed; --glass:rgba(255,255,255,0.04);
+      --glass-2:rgba(255,255,255,0.02); --success:#22c55e; --danger:#ef476f;
+      --radius:12px; --pad:18px; --maxw:1100px
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#e6eef6;background:linear-gradient(180deg,#041022 0%,#071021 100%);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;padding:20px}
+
+    header{width:100%;max-width:var(--maxw);display:flex;flex-direction:column;align-items:center;gap:6px}
+    header h1{margin:0;font-size:1.4rem;letter-spacing:0.2px;color:var(--accent)}
+    header p{margin:0;color:var(--muted);font-size:0.95rem}
+
+    main{width:100%;max-width:var(--maxw);display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:18px}
+    @media(max-width:980px){main{grid-template-columns:1fr}}
+
+    /* Left column (content) */
+    .content{display:flex;flex-direction:column;gap:14px}
+    section.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));border-radius:var(--radius);padding:var(--pad);box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    h2{margin:0 0 6px 0;color:var(--accent-2);font-size:1.05rem}
+    p.lead{margin:0;color:var(--muted)}
+    ul{margin:8px 0 0 18px;color:var(--muted)}
+
+    /* Right column (panel with games & quiz) */
+    .panel{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+    .panel .widget{background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(0,0,0,0.05));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .widget h3{margin:0 0 6px 0;color:var(--accent)}
+    .hint{font-size:0.88rem;color:var(--muted)}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.05)}
+
+    /* Tap game */
+    .tap-area{display:flex;flex-direction:column;gap:10px;align-items:center}
+    .tap-big{width:160px;height:80px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;background:linear-gradient(180deg,#065a63,#048394);box-shadow:0 8px 20px rgba(4,131,148,0.18);touch-action:manipulation}
+
+    /* Memory grid */
+    .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+    @media(max-width:480px){.mem-grid{grid-template-columns:repeat(3,1fr)}}
+    .mem-card{aspect-ratio:1/1;border-radius:8px;background:var(--glass);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:transparent;cursor:pointer;user-select:none}
+    .mem-card.revealed{background:linear-gradient(180deg,#06384a,#075b66);color:#fff}
+
+    /* Runner */
+    .runner-area{position:relative;overflow:hidden;height:140px;border-radius:10px;background:linear-gradient(180deg,#041b2b,#04141a);display:flex;align-items:flex-end;padding:12px}
+    .runner-player{width:36px;height:36px;background:linear-gradient(180deg,#ffd166,#ffb703);border-radius:8px;position:relative;bottom:0;transition:bottom 0.12s}
+    .runner-obstacle{position:absolute;bottom:12px;width:28px;height:32px;background:var(--danger);border-radius:6px;right:-40px;animation:obs 1.6s linear infinite}
+    @keyframes obs{0%{right:-40px}100%{right:110%}}
+
+    /* Layout drag */
+    .palette{display:flex;gap:8px;flex-wrap:wrap}
+    .draggable{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.03);cursor:grab}
+    .dropzone{min-height:120px;border-radius:8px;padding:10px;border:2px dashed rgba(255,255,255,0.03);background:var(--glass-2)}
+
+    /* Quiz styles */
+    .choices{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+    .choice{padding:10px;border-radius:8px;background:rgba(255,255,255,0.02);cursor:pointer}
+
+    footer{width:100%;max-width:var(--maxw);margin-top:18px;color:var(--muted);text-align:center;font-size:0.9rem}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Temas Selectos de Programación para Móviles</h1>
+    <p class="lead">Exposición compacta + minijuegos que refuerzan cada subtema. Compatible con móvil y escritorio.</p>
+  </header>
+
+  <main>
+    <div class="content">
+
+      <section class="card" id="s-history">
+        <h2>1. Historia y evolución</h2>
+        <p class="lead">Breve recorrido:</p>
+        <ul>
+          <li>Teléfonos con Java ME y Symbian → interfaces básicas.</li>
+          <li>Llegada de iOS y Android: tiendas de apps y ecosistemas.</li>
+          <li>Actualidad: frameworks multiplataforma y apps nativas potentes.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s-platforms">
+        <h2>2. Plataformas y lenguajes</h2>
+        <ul>
+          <li>Android — Kotlin/Java.</li>
+          <li>iOS — Swift/Objective‑C.</li>
+          <li>Multiplataforma — Flutter (Dart), React Native (JS), Xamarin (C#).</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s-uiux">
+        <h2>3. UI / UX</h2>
+        <ul>
+          <li>Simplicidad: reduce pasos y distracciones.</li>
+          <li>Touch targets y accesibilidad (mínimo 44px/cuadro).</li>
+          <li>Consistencia con patrones de plataforma y retroalimentación táctil.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s-sensors">
+        <h2>4. Sensores y hardware</h2>
+        <ul>
+          <li>GPS, cámara, acelerómetro, giroscopio, proximidad.</li>
+          <li>Gestión eficiente para ahorrar batería.</li>
+          <li>Usos: navegación, salud, RA y contexto de usuario.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s-testing">
+        <h2>5. Pruebas y optimización</h2>
+        <ul>
+          <li>Medir FPS, memoria y consumo de CPU/batería.</li>
+          <li>Pruebas en dispositivos reales y emuladores.</li>
+          <li>Optimizar cargas, lazy-loading y evitar bloqueos en UI thread.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s-security">
+        <h2>6. Seguridad y tendencias</h2>
+        <ul>
+          <li>Cifrado, permisos mínimos y actualización constante.</li>
+          <li>Tendencias: IA integrada, AR y apps ligeras/edge computing.</li>
+        </ul>
+      </section>
+
+    </div>
+
+    <aside class="panel">
+
+      <div class="widget" id="w-tap">
+        <h3>Tap Speed — UI/UX</h3>
+        <p class="hint">Instrucción: Toca el botón tantas veces como puedas en 5 segundos. Demuestra latencia y respuesta táctil.</p>
+        <div class="tap-area">
+          <div id="tapBtn" class="tap-big" role="button" aria-label="Botón de toque">TOCA</div>
+          <div style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap"><div>Tiempo: <span id="tapTime">5</span>s</div><div>Toques: <strong id="tapCount">0</strong></div></div>
+          <div style="display:flex;gap:8px;justify-content:center"><button id="tapStart" class="btn">Iniciar</button><button id="tapReset" class="btn ghost">Reiniciar</button></div>
+        </div>
+      </div>
+
+      <div class="widget" id="w-memory">
+        <h3>Memory — Estado & eventos</h3>
+        <p class="hint">Instrucción: Gira cartas para encontrar pares. Relacionado con manejo de estado y animaciones.</p>
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between"><div>Intentos: <span id="memAttempts">0</span></div><div>Pares: <span id="memFound">0</span></div></div>
+        <div class="mem-grid" id="memGrid"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button id="memReset" class="btn">Reiniciar</button></div>
+      </div>
+
+      <div class="widget" id="w-runner">
+        <h3>Runner — Loop & rendimiento</h3>
+        <p class="hint">Instrucción: Toca o usa clicks para saltar y esquivar obstáculos. Explica game loop, delta time y optimización.</p>
+        <div class="runner-area" id="runnerArea">
+          <div id="player" class="runner-player" aria-hidden="true"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px"><div>Puntaje: <strong id="runScore">0</strong></div>
+        <div><button id="runStart" class="btn">Iniciar</button><button id="runStop" class="btn ghost">Detener</button></div></div>
+      </div>
+
+      <div class="widget" id="w-layout">
+        <h3>Drag & Layout — Diseño responsivo</h3>
+        <p class="hint">Instrucción: Arrastra elementos a la zona de diseño (o toca para seleccionar y luego la zona).</p>
+        <div class="palette">
+          <div class="draggable" draggable="true" data-type="btn">Botón</div>
+          <div class="draggable" draggable="true" data-type="img">Imagen</div>
+          <div class="draggable" draggable="true" data-type="txt">Texto</div>
+        </div>
+        <div class="dropzone" id="dropzone">Área de diseño</div>
+        <div style="display:flex;justify-content:center;margin-top:8px"><button id="clearLayout" class="btn ghost">Limpiar</button></div>
+      </div>
+
+      <div class="widget" id="w-quiz">
+        <h3>Quiz — Repaso (6 preguntas)</h3>
+        <p class="hint">Instrucción: Responde las 6 preguntas. Retroalimentación inmediata.</p>
+        <div id="qText"></div>
+        <div class="choices" id="choices"></div>
+        <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:10px"><div>Puntaje: <strong id="quizScore">0</strong></div><button id="quizReset" class="btn">Reiniciar Quiz</button></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer>
+    <p>Guarda la página como <code>minijuegos.html</code> y ábrela en móvil o PC. Todos los juegos y la teoría están en un solo archivo.</p>
+  </footer>
+
+  <script>
+    /* ===== TAP SPEED ===== */
+    (function(){
+      const btn = document.getElementById('tapBtn');
+      const start = document.getElementById('tapStart');
+      const reset = document.getElementById('tapReset');
+      const timeEl = document.getElementById('tapTime');
+      const countEl = document.getElementById('tapCount');
+      let count = 0, t = 5, timer = null, running = false;
+      function stop(){ running=false; clearInterval(timer); start.textContent='Iniciar'; }
+      function resetAll(){ stop(); count=0; t=5; countEl.textContent='0'; timeEl.textContent='5'; }
+      start.addEventListener('click', ()=>{
+        if(running){ resetAll(); return }
+        running=true; start.textContent='Detener'; count=0; timeEl.textContent='5'; t=5; countEl.textContent='0';
+        timer = setInterval(()=>{ t--; timeEl.textContent = t; if(t<=0){ clearInterval(timer); running=false; alert('Tiempo terminado! Toques: '+count); start.textContent='Iniciar' } },1000);
+      });
+      reset.addEventListener('click', resetAll);
+      btn.addEventListener('touchstart', e=>{ e.preventDefault(); if(!running) return; count++; countEl.textContent = count }, {passive:false});
+      btn.addEventListener('mousedown', ()=>{ if(!running) return; count++; countEl.textContent = count });
+    })();
+
+    /* ===== MEMORY ===== */
+    (function(){
+      const icons = ['📱','🔋','⚙️','📶','🧭','🖥️','🧪','🔐'];
+      let cards = [], first=null, second=null, trying=false, attempts=0, found=0;
+      const grid = document.getElementById('memGrid');
+      const attemptsEl = document.getElementById('memAttempts');
+      const foundEl = document.getElementById('memFound');
+      function shuffle(a){return a.sort(()=>Math.random()-0.5)}
+      function build(){ grid.innerHTML=''; attempts=0; found=0; attemptsEl.textContent='0'; foundEl.textContent='0';
+        cards = shuffle(icons.concat(icons)).map((v,i)=>({id:i,val:v,el:null,matched:false}));
+        cards.forEach(c=>{ const d=document.createElement('div'); d.className='mem-card'; d.textContent=c.val; d.style.color='transparent'; d.addEventListener('click', ()=>onClick(c)); c.el=d; grid.appendChild(d) });
+      }
+      function reveal(c){ c.el.classList.add('revealed'); c.el.style.color=''; }
+      function hideCard(c){ c.el.classList.remove('revealed'); c.el.style.color='transparent'; }
+      function onClick(c){ if(trying||c.matched) return; reveal(c); if(!first){ first=c; return } if(first.id===c.id) return; second=c; trying=true; attempts++; attemptsEl.textContent=attempts; if(first.val===second.val){ first.matched=true; second.matched=true; found++; foundEl.textContent=found; setTimeout(()=>{ first=null; second=null; trying=false; if(found===icons.length) alert('¡Completado! Intentos: '+attempts) },300) } else { setTimeout(()=>{ hideCard(first); hideCard(second); first=null; second=null; trying=false },600) } }
+      document.getElementById('memReset').addEventListener('click', build);
+      build();
+    })();
+
+    /* ===== RUNNER ===== */
+    (function(){
+      const area = document.getElementById('runnerArea');
+      const player = document.getElementById('player');
+      const scoreEl = document.getElementById('runScore');
+      const startBtn = document.getElementById('runStart');
+      const stopBtn = document.getElementById('runStop');
+      let jumping=false, score=0, loop=null;
+      function createObstacle(){ const o=document.createElement('div'); o.className='runner-obstacle'; area.appendChild(o); setTimeout(()=>o.remove(),1600); return o }
+      function jump(){ if(jumping) return; jumping=true; let bottom=0; const upInt=setInterval(()=>{ bottom+=10; player.style.bottom = bottom+'px'; if(bottom>=70){ clearInterval(upInt); const downInt=setInterval(()=>{ bottom-=10; player.style.bottom = bottom+'px'; if(bottom<=0){ clearInterval(downInt); jumping=false } },20) } },20) }
+      function start(){ if(loop) return; score=0; scoreEl.textContent='0'; loop=setInterval(()=>{ score++; scoreEl.textContent=score; createObstacle(); const obs = area.querySelector('.runner-obstacle:last-child'); if(obs){ const rectO = obs.getBoundingClientRect(); const rectP = player.getBoundingClientRect(); if(rectO.left < rectP.right && rectO.right > rectP.left && rectP.bottom > rectO.top+10){ stop(); alert('Choque! Puntaje: '+score) } } },800) }
+      function stop(){ clearInterval(loop); loop=null }
+      startBtn.addEventListener('click', start); stopBtn.addEventListener('click', stop);
+      area.addEventListener('touchstart', e=>{ e.preventDefault(); jump() }, {passive:false}); area.addEventListener('mousedown', jump);
+    })();
+
+    /* ===== DRAG & LAYOUT ===== */
+    (function(){
+      const drags = document.querySelectorAll('.draggable');
+      const drop = document.getElementById('dropzone');
+      drags.forEach(d=>{ d.addEventListener('dragstart', e=>{ e.dataTransfer.setData('text/plain', d.dataset.type) }) });
+      drop.addEventListener('dragover', e=>{ e.preventDefault() });
+      drop.addEventListener('drop', e=>{ e.preventDefault(); const t=e.dataTransfer.getData('text/plain'); addWidget(t) });
+      let selectedType=null;
+      drags.forEach(d=>d.addEventListener('click', ()=>{ selectedType=d.dataset.type; d.style.outline='2px solid rgba(6,182,212,0.25)'; setTimeout(()=>d.style.outline='none',700) }));
+      drop.addEventListener('click', ()=>{ if(selectedType){ addWidget(selectedType); selectedType=null } });
+      function addWidget(type){ const el=document.createElement('div'); el.style.margin='8px 0'; if(type==='btn'){ el.innerHTML='<button style="padding:8px 10px;border-radius:8px">Botón</button>' } else if(type==='img'){ el.innerHTML='<div style="width:120px;height:60px;border-radius:6px;background:linear-gradient(90deg,#123, #036);display:flex;align-items:center;justify-content:center">Imagen</div>' } else { el.innerHTML='<div style="padding:8px">Título de ejemplo</div>' } drop.appendChild(el) }
+      document.getElementById('clearLayout').addEventListener('click', ()=>{ drop.innerHTML = 'Área de diseño' })
+    })();
+
+    /* ===== QUIZ (6 preguntas) ===== */
+    (function(){
+      const questions = [
+        {q:'¿Qué lenguaje es el recomendado para Android moderno?', choices:['Kotlin','Swift','C#'], a:0},
+        {q:'¿Cuál es un framework multiplataforma popular?', choices:['Flutter','Photoshop','Excel'], a:0},
+        {q:'¿Qué mejora la accesibilidad en UI?', choices:['Touch targets grandes','Iconos pequeños','Mucho texto'], a:0},
+        {q:'¿Qué sensor ayuda a detectar orientación?', choices:['Giroscopio','Microfono','Barómetro'], a:0},
+        {q:'¿Qué práctica protege datos de usuarios?', choices:['Cifrado y permisos mínimos','Compartir credenciales','No actualizar app'], a:0},
+        {q:'¿Qué reduce consumo y mejora rendimiento?', choices:['Lazy loading y evitar trabajo en UI thread','Renderizar constantemente','Hacer polling cada segundo'], a:0}
+      ];
+      let score=0, idx=0;
+      const qText = document.getElementById('qText');
+      const choices = document.getElementById('choices');
+      const scoreEl = document.getElementById('quizScore');
+      function render(){ if(idx>=questions.length){ qText.textContent='Quiz finalizado: '+score+'/'+questions.length; choices.innerHTML=''; return } const cur = questions[idx]; qText.textContent = (idx+1)+'. '+cur.q; choices.innerHTML=''; cur.choices.forEach((c,i)=>{ const b=document.createElement('div'); b.className='choice'; b.textContent = c; b.addEventListener('click', ()=>{ if(i===cur.a){ score++; alert('Correcto') } else alert('Incorrecto'); idx++; scoreEl.textContent = score; render() }); choices.appendChild(b) }) }
+      render();
+      document.getElementById('quizReset').addEventListener('click', ()=>{ score=0; idx=0; scoreEl.textContent='0'; render() });
+    })();
+  </script>
+</body>
+</html>
